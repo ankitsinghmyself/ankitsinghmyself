@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0A0A0F"/>
+  <rect x="48" y="48" width="1104" height="534" rx="16" stroke="#27272A" stroke-width="2" fill="none"/>
+  <circle cx="96" cy="96" r="24" fill="#4F46E5"/>
+  <text x="96" y="106" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle" dy=".35em">AS</text>
+  <text x="140" y="106" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Ankit Singh</text>
+  <text x="96" y="300" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="700" fill="#FFFFFF" letter-spacing="-1">Frontend-Focused Full-Stack</text>
+  <rect x="96" y="236" width="120" height="4" rx="2" fill="#4F46E5"/>
+  <text x="96" y="376" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="700" fill="#4F46E5" letter-spacing="-1">Software Engineer</text>
+  <text x="96" y="452" font-family="Inter, Arial, sans-serif" font-size="26" fill="#A1A1AA">Software Engineer at Lowe's India &middot; Bengaluru, India</text>
+  <text x="96" y="500" font-family="Inter, Arial, sans-serif" font-size="26" fill="#A1A1AA">React &middot; Next.js &middot; TypeScript &middot; Node.js &middot; Java &middot; Spring Boot &middot; 6+ years</text>
+</svg>
+

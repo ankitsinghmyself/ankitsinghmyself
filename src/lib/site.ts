@@ -1,287 +1,214 @@
-import { CONTACT_EMAIL, getExperienceYearsLabel } from "./constants";
-
-export const experienceYears = getExperienceYearsLabel();
+import { CONTACT_EMAIL, TOTAL_EXPERIENCE_YEARS } from "./constants";
 
 export const resumeHref =
+  process.env.NEXT_PUBLIC_RESUME_URL ??
   "https://drive.google.com/file/d/1cXjUkPhHm7zFPj0dfIUEFkJ1zwCbPW3-/view?usp=sharing";
 
-// ─── Blueprint Navigation ───
-export const neoNav = [
-  { label: "Projects", href: "/projects" },
-  { label: "Stack", href: "/stack" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
+export const headline = "Frontend-Focused Full-Stack Software Engineer";
 
-// ─── Blueprint Hero ───
-export const neoHero = {
-  statusBadge: "FILE_REF: FRONTEND_FOCUSED_FULLSTACK",
+export const hero = {
+  eyebrow: "Software Engineer at Lowe's India",
   heading: "Frontend-Focused Full-Stack Software Engineer",
-  tagline:
-    "Software Engineer at Lowe's India with 6 years of experience building scalable web platforms using React, Next.js, TypeScript, Node.js, Java, and Spring Boot.",
-  supportLine:
-    "Specialized in frontend architecture, micro-frontends, BFF services, reusable UI systems, and measurable performance improvements.",
-  ctaPrimary: {
-    label: "View Case Studies",
-    href: "/case-study/micro-frontend-platform",
-  },
-  ctaSecondary: { label: "Download Resume", href: resumeHref },
-  ctaText: { label: "Contact Me", href: "/contact" },
+  description:
+    "I build scalable, high-performance web platforms using React, Next.js, TypeScript, Node.js, Java, and Spring Boot, with a strong focus on frontend architecture, micro-frontends, developer experience, and web performance.",
+  location: "Bengaluru, India",
+  experienceYears: TOTAL_EXPERIENCE_YEARS,
+  primaryCta: { label: "View My Work", href: "#work" },
+  secondaryCta: { label: "View Resume", href: resumeHref, external: true },
 };
 
-// ─── Blueprint Architecture Layers ───
-export const architectureLayers = [
+export const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#work" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
+];
+
+export const impactMetrics = [
   {
-    icon: "code",
-    label: "React",
-    sublabel: "UI_RUNTIME",
-    color: "border-primary",
-    iconColor: "text-primary",
+    value: "2,000+",
+    label: "Engineers supported by the internal developer platform",
   },
   {
-    icon: "bolt",
-    label: "Next.js",
-    sublabel: "APP_FRAMEWORK",
-    color: "border-primary",
-    iconColor: "text-primary",
+    value: "15+",
+    label: "Teams enabled to build and deploy independently",
   },
   {
-    icon: "terminal",
-    label: "Node.js",
-    sublabel: "BFF_RUNTIME",
-    color: "border-secondary",
-    iconColor: "text-secondary",
+    value: "up to 45%",
+    label: "Improvement in Core Web Vitals",
   },
   {
-    icon: "data_object",
-    label: "Spring Boot",
-    sublabel: "BACKEND_SERVICE",
-    color: "border-primary",
-    iconColor: "text-primary",
+    value: "40%",
+    label: "Reduction in API latency via BFF services",
   },
 ];
 
-// ─── Blueprint Bento Projects ───
-export const blueprintProjects = [
+export const about = {
+  heading: "I build fast, scalable web products with a frontend-first mindset.",
+  paragraphs: [
+    "I am a Software Engineer at Lowe's India with 6 years of experience building scalable web products and engineering platforms. My core strength is frontend development, with 5+ years of experience using React.js, Next.js, JavaScript, and TypeScript.",
+    "Over the past 2 years, I have also worked with Java and Spring Boot backend services. This frontend-first full-stack experience helps me build complete solutions across interfaces, APIs, data flow, performance, and deployment.",
+  ],
+  highlights: [
+    { title: "Frontend architecture", detail: "Micro-frontends, design systems, and reusable UI at team scale." },
+    { title: "Web performance", detail: "Measurable Core Web Vitals and payload improvements." },
+    { title: "Full-stack delivery", detail: "Node/Express BFFs and Java/Spring Boot services." },
+  ],
+};
+
+export const experience = [
   {
-    title: "Micro_Frontend_Platform",
+    company: "Lowe's India",
+    role: "Software Engineer",
+    period: "July 2023 – Present",
+    summary:
+      "Building developer-facing platforms and frontend architecture for one of the largest omnichannel retailers.",
+    bullets: [
+      "Built an internal developer platform used by 2,000+ engineers.",
+      "Architected a React and Module Federation micro-frontend platform enabling 15+ teams to deploy independently.",
+      "Built Node.js and Express BFF services, reducing API latency by 40%.",
+      "Improved Core Web Vitals by up to 45% and frontend build time by approximately 35%.",
+      "Contributed to Java and Spring Boot services, code reviews, and engineer mentoring.",
+    ],
+  },
+  {
+    company: "Skills Outsource Think Pvt. Ltd.",
+    role: "Software Engineer",
+    period: "November 2021 – July 2023",
+    summary:
+      "Built logistics products used by operations and field teams.",
+    bullets: [
+      "Built a logistics platform integrating more than 40 APIs.",
+      "Developed React and React Native applications.",
+      "Improved reliability and resolved production issues.",
+    ],
+  },
+  {
+    company: "GlobalShiksha Pvt. Ltd.",
+    role: "Software Developer",
+    period: "August 2020 – October 2021",
+    summary:
+      "Developed education products across the MERN stack.",
+    bullets: [
+      "Developed MERN-stack applications.",
+      "Built features using React, Node.js, and MongoDB.",
+      "Debugged production issues and improved reliability.",
+    ],
+  },
+];
+
+export const featuredWork = [
+  {
+    slug: "enterprise-developer-platform",
+    category: "Developer Platform",
+    title: "Enterprise Developer Platform",
     description:
-      "Modular frontend platform enabling independent team deploys with Module Federation.",
-    tags: ["REACT", "MFE", "PERF"],
-    colSpan: "md:col-span-2 md:row-span-1",
-    rowSpan: "",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDlbcwBOUSj9deDlCeTJCUa4Il3ttjKzg82bwqQGHg89wZO5b6bELRCP792BEJGXZ8AWJzuhs2ol9XfqKze3wlVz-Efvwhx9Hn7jL3Tqd2U9nSo0nHUaS7M6TamTrodm6cyT9TcIWQnfwXTuByaTKWoEWPqINEbkVnPAikB7Pzgi_73er07HqdG61vbo6e3A6gSgzFMmuR-5CDXZfjkvNUpCXoxW6vjKObU2admTqK3E1E_7MUQJCqLiA",
-    imgAlt: "A clean technical diagram of a micro-frontend architecture showing interconnected UI modules with shared shell and services. Minimalist blueprint style with white and navy colors and subtle orange accents.",
-    hasImage: true,
-    href: "/case-study/micro-frontend-platform",
+      "An internal platform that simplified API validation and integration workflows for thousands of engineers.",
+    outcomes: [
+      { label: "Adoption", value: "2,000+ engineers" },
+      { label: "Quality", value: "Reduced production integration issues" },
+    ],
+    technologies: ["React", "TypeScript", "Node.js", "REST APIs", "Docker"],
   },
   {
-    title: "BFF_Service_Layer",
+    slug: "micro-frontend-platform",
+    category: "Frontend Architecture",
+    title: "Micro-Frontend Platform",
     description:
-      "Node.js backend-for-frontend aggregating and normalizing APIs for faster frontend consumption.",
-    tags: ["NODE", "BFF"],
-    colSpan: "md:col-span-1 md:row-span-2",
-    rowSpan: "",
-    image: "",
-    hasImage: false,
-    href: "/case-study/backstage-bff-layer",
+      "A scalable frontend architecture allowing multiple teams to build and deploy independently.",
+    outcomes: [
+      { label: "Teams", value: "15+ teams enabled" },
+      { label: "Build", value: "~35% faster" },
+    ],
+    technologies: ["React", "TypeScript", "Module Federation", "Webpack", "Next.js"],
   },
   {
-    title: "UI_Design_System",
-    description: "Enterprise-grade reusable component system and design tokens.",
-    tags: ["TS", "REACT"],
-    colSpan: "md:col-span-1",
-    rowSpan: "",
-    image: "",
-    hasImage: false,
-    href: "/case-study/performance-and-accessibility",
-  },
-  {
-    title: "Perf_Optimization",
-    description: "Web performance and accessibility audits improving load time by 35%.",
-    tags: ["PERF", "A11Y"],
-    colSpan: "md:col-span-1",
-    rowSpan: "",
-    image: "",
-    hasImage: false,
-    href: "/case-study/performance-and-accessibility",
+    slug: "bff-and-web-performance",
+    category: "Performance & BFF",
+    title: "BFF and Web Performance",
+    description:
+      "A performance-focused solution combining optimized frontend delivery with backend data aggregation.",
+    outcomes: [
+      { label: "API latency", value: "40% lower" },
+      { label: "Core Web Vitals", value: "Up to 45% better" },
+    ],
+    technologies: ["Node.js", "Express.js", "React", "Redis", "Java", "Spring Boot"],
   },
 ];
 
-// ─── Blueprint Stack ───
-export const neoStack = [
+export const skillGroups = [
   {
-    title: "FRONTEND_CORE",
-    icon: "code",
-    items: ["React", "Next.js", "TypeScript"],
-  },
-  {
-    title: "BACKEND_SERVICES",
-    icon: "storage",
-    items: ["Node.js", "Java", "Spring Boot"],
-  },
-];
-
-// ─── Blueprint Stack Page Types ───
-export type StackBackendItem = {
-  icon: string;
-  name: string;
-  spec: string;
-  badge: string | null;
-  description: string;
-};
-
-export type StackDataItem = {
-  icon: string;
-  name: string;
-  spec: string;
-};
-
-export type StackFrontendItem = {
-  icon: string | null;
-  name: string;
-  spec: string;
-  sub: string;
-  fullWidth?: boolean;
-};
-
-export type StackOrchestrationRowItem = {
-  icon: string;
-  name: string;
-  spec: string;
-  type: "row";
-};
-
-export type StackOrchestrationIacItem = {
-  name: string;
-  spec: string;
-  type: "iac";
-  description: string;
-};
-
-export type StackSection =
-  | {
-      id: "backend";
-      label: string;
-      title: string;
-      colSpan: string;
-      items: StackBackendItem[];
-    }
-  | {
-      id: "data-infra";
-      label: string;
-      title: string;
-      colSpan: string;
-      items: StackDataItem[];
-    }
-  | {
-      id: "frontend";
-      label: string;
-      title: string;
-      colSpan: string;
-      items: StackFrontendItem[];
-    }
-  | {
-      id: "orchestration";
-      label: string;
-      title: string;
-      colSpan: string;
-      items: (StackOrchestrationRowItem | StackOrchestrationIacItem)[];
-    };
-
-// ─── Blueprint Stack Page: Detailed Bento Data ───
-export const stackSections: StackSection[] = [
-  {
-    id: "backend",
-    label: "01",
-    title: "Backend & JVM",
-    colSpan: "md:col-span-8",
+    title: "Frontend",
     items: [
-      {
-        icon: "code",
-        name: "JAVA",
-        spec: "SPEC: 21_AMAZON_CORRETTO",
-        badge: "LTS",
-        description: "Multi-threading, Virtual Threads, Records.",
-      },
-      {
-        icon: "bolt",
-        name: "SPRING BOOT",
-        spec: "SPEC: 3.2.2_MVC_WEBFLUX",
-        badge: null,
-        description: "Security, Cloud Stream, JPA, AOP.",
-      },
-      {
-        icon: "hub",
-        name: "KAFKA",
-        spec: "SPEC: CONFLUENT_7.5",
-        badge: null,
-        description: "Event streaming, Schema Registry, KSQL.",
-      },
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Redux",
+      "HTML",
+      "CSS",
+      "Accessibility",
+      "Web Performance",
     ],
   },
   {
-    id: "data-infra",
-    label: "02",
-    title: "Data Infrastructure",
-    colSpan: "md:col-span-4",
+    title: "Backend",
+    items: ["Node.js", "Express.js", "Java", "Spring Boot", "REST APIs", "GraphQL", "Redis"],
+  },
+  {
+    title: "Architecture",
     items: [
-      { icon: "database", name: "POSTGRESQL", spec: "V16.1_RDS" },
-      { icon: "folder_zip", name: "MONGODB", spec: "ATLAS_7.0_MDB" },
-      { icon: "memory", name: "REDIS", spec: "ELASTICACHE_OSS" },
+      "Micro-frontends",
+      "Module Federation",
+      "BFF",
+      "Design Systems",
+      "Reusable Components",
+      "System Design",
     ],
   },
   {
-    id: "frontend",
-    label: "03",
-    title: "Frontend Systems",
-    colSpan: "md:col-span-5",
-    items: [
-      { icon: null, name: "REACT", spec: "V18.2_HOOKS", sub: "LIB_01" },
-      { icon: null, name: "TYPESCRIPT", spec: "STRICT_5.3", sub: "LIB_02" },
-      { icon: null, name: "TAILWIND CSS", spec: "JIT_ENGINE", sub: "STYLING", fullWidth: true },
-    ],
+    title: "Tools",
+    items: ["MySQL", "MongoDB", "Docker", "AWS", "Git", "Jest", "Playwright", "Webpack", "CI/CD"],
   },
-  {
-    id: "orchestration",
-    label: "04",
-    title: "Orchestration",
-    colSpan: "md:col-span-7",
-    items: [
-      {
-        icon: "grid_view",
-        name: "KUBERNETES",
-        spec: "VER: 1.29_EKS",
-        type: "row",
-      },
-      {
-        icon: "box",
-        name: "DOCKER",
-        spec: "VER: 24.0_RUNTIME",
-        type: "row",
-      },
-      {
-        name: "TERRAFORM",
-        spec: "HCL_SPEC: 1.7.0",
-        type: "iac",
-        description:
-          "Modular provisioning of VPCs, Subnets, and IAM roles across AWS regions.",
-      },
-    ],
-  },
-];
-
-// ─── Blueprint Terminal Lines ───
-export const terminalLines = [
-  "[ SCANNING_INFRA ] ... OK",
-  "[ LOAD_BALANCER ] ... ACTIVE",
-  "[ MEMORY_USAGE ] ... 42.1%",
-  "[ LATENCY_MS ] ... 14ms",
 ];
 
 export const contact = {
+  eyebrow: "Let's build something great",
+  heading: "Get in touch",
+  description:
+    "I'm open to frontend, full-stack, and product engineering opportunities. If you are hiring or would like to discuss frontend architecture, web performance, or engineering platforms, I'd be glad to connect.",
   email: CONTACT_EMAIL,
-  github: "https://github.com/ankitsinghmyself/",
+  location: "Bengaluru, India",
+  availability: "Open to opportunities",
+  github: "https://github.com/ankitsinghmyself",
   linkedin: "https://www.linkedin.com/in/ankitsinghmyself/",
 };
+
+export const caseStudiesMeta = [
+  {
+    slug: "enterprise-developer-platform",
+    title: "Enterprise Developer Platform",
+    summary:
+      "Designed and built an internal developer platform that simplified API validation and integration workflows for thousands of engineers.",
+  },
+  {
+    slug: "micro-frontend-platform",
+    title: "Micro-Frontend Platform",
+    summary:
+      "Architected a React and Module Federation micro-frontend platform that enabled 15+ teams to build and deploy independently, while improving build time by ~35%.",
+  },
+  {
+    slug: "bff-and-web-performance",
+    title: "BFF and Web Performance",
+    summary:
+      "Combined optimized frontend delivery with a Node.js/Express BFF layer to reduce API latency by 40% and improve Core Web Vitals by up to 45%.",
+  },
+];
+
+export const socialLinks = [
+  { label: "GitHub", href: contact.github },
+  { label: "LinkedIn", href: contact.linkedin },
+  { label: "Email", href: `mailto:${contact.email}` },
+];
 

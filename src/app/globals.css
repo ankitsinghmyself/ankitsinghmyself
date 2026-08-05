@@ -1,106 +1,111 @@
-@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+/* ─── Design tokens ─────────────────────────────────────────────── */
+:root {
+  /* Neutral dark surfaces */
+  --background: 240 12% 4%;
+  --foreground: 0 0% 98%;
+  --surface: 240 10% 6%;
+  --surface-raised: 240 8% 9%;
+  --surface-subtle: 240 7% 12%;
+  --border: 240 7% 16%;
+  --muted: 240 7% 12%;
+  --muted-foreground: 240 6% 66%;
+
+  /* Single professional accent (indigo) */
+  --accent: 243 75% 59%;
+  --accent-foreground: 0 0% 100%;
+  --accent-subtle: 243 75% 59%;
 }
 
-body {
-  background-image: linear-gradient(
-      to right,
-      rgba(203, 213, 225, 0.2) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(203, 213, 225, 0.2) 1px,
-      transparent 1px
-    );
-  background-size: 20px 20px;
-  cursor: crosshair;
-  font-family: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  min-height: 100vh;
+/* ─── Base ──────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--accent));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
 }
 
-::selection {
-  background: #a04100;
-  color: #ffffff;
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-container px-5 sm:px-8;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: top 0.2s ease;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
 }
 
-/* Blueprint accent pattern */
-.blueprint-accent {
-  background: repeating-linear-gradient(
-    45deg,
-    transparent,
-    transparent 5px,
-    rgba(160, 65, 0, 0.05) 5px,
-    rgba(160, 65, 0, 0.05) 10px
-  );
-}
-
-/* Technical callout lines */
-.technical-callout {
-  position: relative;
-}
-
-.technical-callout::before {
-  content: "";
-  position: absolute;
-  width: 40px;
-  height: 1px;
-  background: #a04100;
-  top: 50%;
-  left: -44px;
-}
-
-.technical-callout::after {
-  content: "";
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  background: #a04100;
-  border-radius: 50%;
-  top: calc(50% - 3px);
-  left: -48px;
-}
-
-/* Hero mask */
-.hero-mask {
-  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  border-radius: 3px;
-  background: #c4c6d0;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #747780;
-}
-
+/* ─── Reduced motion ────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
-

@@ -1,4 +1,4 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 
 import { SITE_URL } from "@/lib/constants";
 import { caseStudies } from "@/lib/case-studies";
@@ -10,25 +10,20 @@ type ChangeFrequency = NonNullable<
 const MONTHLY: ChangeFrequency = "monthly";
 const WEEKLY: ChangeFrequency = "weekly";
 
-const routes: Array<{
-  path: string;
-  changeFrequency: ChangeFrequency;
-  priority: number;
-}> = [
-{ path: "", changeFrequency: WEEKLY, priority: 1 },
-  { path: "/projects", changeFrequency: MONTHLY, priority: 0.9 },
-  { path: "/stack", changeFrequency: MONTHLY, priority: 0.8 },
-  { path: "/work", changeFrequency: MONTHLY, priority: 0.8 },
-  ...caseStudies.map((study) => ({
-    path: `/case-study/${study.slug}`,
-    changeFrequency: MONTHLY,
-    priority: 0.7,
-  })),
-  { path: "/contact", changeFrequency: MONTHLY, priority: 0.6 },
-  { path: "/about", changeFrequency: MONTHLY, priority: 0.6 },
-];
-
 export default function sitemap(): MetadataRoute.Sitemap {
+  const routes: Array<{
+    path: string;
+    changeFrequency: ChangeFrequency;
+    priority: number;
+  }> = [
+    { path: "", changeFrequency: WEEKLY, priority: 1 },
+    ...caseStudies.map((study) => ({
+      path: `/case-study/${study.slug}`,
+      changeFrequency: MONTHLY,
+      priority: 0.8,
+    })),
+  ];
+
   return routes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
     lastModified: new Date(),
