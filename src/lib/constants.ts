@@ -8,15 +8,15 @@ export const EXPERIENCE_START_YEAR = 2020;
 export const EXPERIENCE_START_MONTH_INDEX = 8;
 export const EXPERIENCE_START_LABEL = "Aug 2020";
 
-export function getExperienceYearsLabel(referenceDate = new Date()) {
-  const years =
-    referenceDate.getUTCFullYear() -
-    EXPERIENCE_START_YEAR -
-    (referenceDate.getUTCMonth() < EXPERIENCE_START_MONTH_INDEX ? 1 : 0);
+// Fixed total-experience positioning (6 years) as of 2026, consistent
+// across the portfolio. Frontend experience is 5+ years and Java/Spring
+// Boot backend experience is approximately 2 years.
+export const TOTAL_EXPERIENCE_YEARS = "6+";
 
-  return `${Math.max(years, 0)}+`;
+export function getExperienceYearsLabel(_referenceDate = new Date()) {
+  return TOTAL_EXPERIENCE_YEARS;
 }
 
-export function getExperienceYearsText(referenceDate = new Date()) {
-  return `${getExperienceYearsLabel(referenceDate)} years`;
+export function getExperienceYearsText(_referenceDate = new Date()) {
+  return `${getExperienceYearsLabel()} years`;
 }

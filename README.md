@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Hi &#128075;, I'm Ankit Singh</h1>
-  <h3>Senior Frontend Engineer building scalable, design-aware web products</h3>
+  <h3>Frontend-Focused Full-Stack Software Engineer building scalable web platforms</h3>
   <p>
     React | Next.js | TypeScript | Performance | Accessibility | Frontend Architecture
   </p>
@@ -26,12 +26,12 @@
     </a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/Current%20Role-Frontend%20Lead%20at%20Lowe%27s%20India-1f2937?style=flat-square" alt="Current Role" />
+    <img src="https://img.shields.io/badge/Current%20Role-Software%20Engineer%20at%20Lowe%27s%20India-1f2937?style=flat-square" alt="Current Role" />
     <!-- EXPERIENCE_BADGE:START -->
-    <img src="https://img.shields.io/badge/Experience-5%2B%20years-065f46?style=flat-square" alt="Experience since Aug 2020" />
+    <img src="https://img.shields.io/badge/Experience-6%2B%20years-065f46?style=flat-square" alt="Experience since Aug 2020" />
 <!-- EXPERIENCE_BADGE:END -->
     <img src="https://img.shields.io/badge/Location-Bengaluru%2C%20India-1d4ed8?style=flat-square" alt="Location" />
-    <img src="https://img.shields.io/badge/Open%20to-Senior%20Frontend%20Roles-7c3aed?style=flat-square" alt="Open to roles" />
+    <img src="https://img.shields.io/badge/Open%20to-Frontend%20%26%20Full--Stack%20Roles-7c3aed?style=flat-square" alt="Open to roles" />
   </p>
 </div>
 
@@ -88,8 +88,8 @@
 ## Reach Out
 
 <p>
-  If you are hiring for senior frontend roles or want to discuss product engineering,
-  frontend architecture, performance, or design systems, I would be glad to connect.
+If you are hiring for frontend, full-stack, or product engineering roles, or want to
+  discuss frontend architecture, web performance, or design systems, I would be glad to connect.
 </p>
 
 <p>

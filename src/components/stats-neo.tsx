@@ -1,12 +1,13 @@
+import Link from "next/link";
 import { blueprintProjects } from "@/lib/site";
 
 const StatsNeo = () => {
   return (
-    <section id="projects" className="max-w-[1440px] mx-auto px-margin-desktop py-12">
+    <section id="projects" className="max-w-[1440px] mx-auto px-margin-desktop py-12 scroll-mt-20">
       {/* Section header */}
       <div className="flex items-center gap-4 mb-8">
         <h2 className="font-headline-md text-headline-md text-primary uppercase tracking-tighter">
-          Selected_Artifacts
+          Selected_Case_Studies
         </h2>
         <div className="h-px flex-grow bg-outline-variant" />
         <span className="font-data-mono text-label-sm text-on-surface-variant">
@@ -17,9 +18,10 @@ const StatsNeo = () => {
       {/* Bento grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 grid-rows-2 gap-gutter h-[800px] md:h-[600px]">
         {blueprintProjects.map((project) => (
-          <div
+          <Link
             key={project.title}
-            className={`${project.colSpan} border border-outline-variant bg-surface-container-lowest p-0 flex flex-col overflow-hidden group`}
+            href={project.href}
+            className={`${project.colSpan} border border-outline-variant bg-surface-container-lowest p-0 flex flex-col overflow-hidden group hover:border-secondary transition-colors`}
           >
             {/* Project with image */}
             {project.hasImage ? (
@@ -59,30 +61,6 @@ const StatsNeo = () => {
                   </div>
                 </div>
               </>
-            ) : project.title === "Kube_Orchestrator" ? (
-              <div className="p-6 flex flex-col group h-full">
-                <div className="flex-grow flex items-center justify-center border border-dashed border-outline-variant mb-6 blueprint-accent">
-                  <span className="material-symbols-outlined text-[64px] text-primary/20 group-hover:scale-110 transition-transform">
-                    cloud_done
-                  </span>
-                </div>
-                <h4 className="font-headline-md text-headline-md text-primary">
-                  {project.title}
-                </h4>
-                <p className="font-label-sm text-on-surface-variant mt-2">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mt-6">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 border border-outline text-label-sm font-data-mono"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
             ) : (
               <div className="p-6 flex flex-col justify-between group h-full">
                 <div>
@@ -92,9 +70,7 @@ const StatsNeo = () => {
                   <p className="font-label-sm text-on-surface-variant mt-2">
                     {project.description}
                   </p>
-                </div>
-                <div className="flex justify-between items-end mt-4">
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2 mt-6">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
@@ -104,15 +80,18 @@ const StatsNeo = () => {
                       </span>
                     ))}
                   </div>
-                  <button className="w-10 h-10 border border-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
-                    <span className="material-symbols-outlined">
+                </div>
+                <div className="flex justify-end mt-4">
+                  <span className="inline-flex items-center gap-2 text-label-md font-data-mono text-secondary">
+                    OPEN_CASE_STUDY
+                    <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">
                       arrow_forward
                     </span>
-                  </button>
+                  </span>
                 </div>
               </div>
             )}
-          </div>
+          </Link>
         ))}
       </div>
     </section>
@@ -120,4 +99,3 @@ const StatsNeo = () => {
 };
 
 export default StatsNeo;
-

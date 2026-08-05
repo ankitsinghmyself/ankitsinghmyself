@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { neoHero, architectureLayers } from "@/lib/site";
 
 const HeroNeo = () => {
@@ -12,14 +13,46 @@ const HeroNeo = () => {
 
         {/* Heading */}
         <h1 className="font-headline-lg text-headline-lg text-primary max-w-2xl">
-          SYSTEM ARCHITECT // <br />
-          <span className="text-secondary">FULL-STACK ENGINEER</span>
+          Frontend-Focused <br />
+          <span className="text-secondary">Full-Stack Software Engineer</span>
         </h1>
 
         {/* Tagline */}
         <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
           {neoHero.tagline}
         </p>
+
+        {/* Support line */}
+        <p className="font-body-md text-body-md text-on-surface-variant max-w-xl">
+          {neoHero.supportLine}
+        </p>
+
+        {/* CTAs */}
+        <div className="flex flex-wrap items-center gap-4 pt-2">
+          <Link
+            href={neoHero.ctaPrimary.href}
+            className="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 font-label-md uppercase tracking-wider hover:opacity-90 active:opacity-70 transition-all border border-primary"
+          >
+            {neoHero.ctaPrimary.label}
+            <span className="material-symbols-outlined text-[18px]">
+              arrow_forward
+            </span>
+          </Link>
+          <Link
+            href={neoHero.ctaSecondary.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 border border-primary text-primary px-6 py-3 font-label-md uppercase tracking-wider hover:bg-secondary hover:text-on-secondary hover:border-secondary transition-all"
+          >
+            {neoHero.ctaSecondary.label}
+          </Link>
+          <Link
+            href={neoHero.ctaText.href}
+            className="text-secondary font-label-md uppercase tracking-wider underline underline-offset-4 hover:opacity-80 px-2 py-3"
+          >
+            {neoHero.ctaText.label}
+          </Link>
+        </div>
 
         {/* Technical Spec Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-8">
@@ -28,17 +61,17 @@ const HeroNeo = () => {
               01
             </div>
             <h3 className="font-label-md text-label-md text-secondary uppercase mb-4 tracking-widest border-b border-outline-variant pb-2">
-              CORE_ENGINE
+              FRONTEND_CORE
             </h3>
             <ul className="space-y-3 font-data-mono text-label-md">
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> Java 17+ (LTS)
+                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> React.js
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> Spring Boot 3.x
+                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> Next.js
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> ReactJS
+                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> TypeScript
               </li>
             </ul>
           </div>
@@ -48,17 +81,17 @@ const HeroNeo = () => {
               02
             </div>
             <h3 className="font-label-md text-label-md text-secondary uppercase mb-4 tracking-widest border-b border-outline-variant pb-2">
-              DATA_INFRA
+              BACKEND_SERVICES
             </h3>
             <ul className="space-y-3 font-data-mono text-label-md">
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> Apache Kafka
+                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> Node.js / Express
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> MongoDB Atlas
+                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> Java 17+
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> PostgreSQL
+                <span className="w-1.5 h-1.5 bg-secondary shrink-0" /> Spring Boot
               </li>
             </ul>
           </div>

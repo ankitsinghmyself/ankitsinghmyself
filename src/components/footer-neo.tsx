@@ -16,7 +16,7 @@ const FooterNeo = ({ year }: FooterNeoProps) => {
     <footer className="w-full border-t border-outline-variant bg-surface-container mt-auto">
       <div className="flex flex-col md:flex-row justify-between items-center py-8 px-margin-desktop max-w-[1440px] mx-auto">
         <div className="font-label-sm text-label-sm font-data-mono text-on-surface mb-4 md:mb-0">
-          &copy; {year} SYSTEM_ARCHITECT // BUILD_772
+          &copy; {year} FRONTEND_FOCUSED_FULLSTACK // BUILD_772
         </div>
 
         <div className="flex gap-8">
@@ -42,4 +42,3 @@ const FooterNeo = ({ year }: FooterNeoProps) => {
 };
 
 export default FooterNeo;
-

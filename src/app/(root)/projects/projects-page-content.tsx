@@ -1,3 +1,4 @@
+import Link from "next/link";
 import HeaderNeo from "@/components/header-neo";
 import FooterNeo from "@/components/footer-neo";
 import { blueprintProjects } from "@/lib/site";
@@ -20,21 +21,22 @@ const ProjectsPageContent = () => {
               <div className="h-px flex-grow bg-outline-variant" />
             </div>
             <h1 className="font-headline-lg text-headline-lg text-primary uppercase tracking-tighter">
-              Selected_Artifacts
+              Selected_Case_Studies
             </h1>
             <p className="font-data-mono text-label-md text-on-surface-variant max-w-2xl mt-4 leading-relaxed">
-              Curated portfolio of production-grade systems, architectural
-              blueprints, and engineering artifacts demonstrating distributed
-              systems design and full-stack implementation.
+              Curated portfolio of frontend-focused full-stack engineering
+              projects — micro-frontends, reusable UI systems, BFF services,
+              and measurable web-performance improvements.
             </p>
           </div>
 
           {/* Bento grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 grid-rows-2 gap-gutter h-[800px] md:h-[600px]">
             {blueprintProjects.map((project) => (
-              <div
+              <Link
                 key={project.title}
-                className={`${project.colSpan} border border-outline-variant bg-surface-container-lowest p-0 flex flex-col overflow-hidden group`}
+                href={project.href}
+                className={`${project.colSpan} border border-outline-variant bg-surface-container-lowest p-0 flex flex-col overflow-hidden group hover:border-secondary transition-colors`}
               >
                 {/* Project with image */}
                 {project.hasImage ? (
@@ -74,30 +76,6 @@ const ProjectsPageContent = () => {
                       </div>
                     </div>
                   </>
-                ) : project.title === "Kube_Orchestrator" ? (
-                  <div className="p-6 flex flex-col group h-full">
-                    <div className="flex-grow flex items-center justify-center border border-dashed border-outline-variant mb-6 blueprint-accent">
-                      <span className="material-symbols-outlined text-[64px] text-primary/20 group-hover:scale-110 transition-transform">
-                        cloud_done
-                      </span>
-                    </div>
-                    <h4 className="font-headline-md text-headline-md text-primary">
-                      {project.title}
-                    </h4>
-                    <p className="font-label-sm text-on-surface-variant mt-2">
-                      {project.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mt-6">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-2 py-0.5 border border-outline text-label-sm font-data-mono"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
                 ) : (
                   <div className="p-6 flex flex-col justify-between group h-full">
                     <div>
@@ -107,9 +85,7 @@ const ProjectsPageContent = () => {
                       <p className="font-label-sm text-on-surface-variant mt-2">
                         {project.description}
                       </p>
-                    </div>
-                    <div className="flex justify-between items-end mt-4">
-                      <div className="flex gap-2">
+                      <div className="flex flex-wrap gap-2 mt-6">
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
@@ -119,15 +95,18 @@ const ProjectsPageContent = () => {
                           </span>
                         ))}
                       </div>
-                      <button className="w-10 h-10 border border-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
-                        <span className="material-symbols-outlined">
+                    </div>
+                    <div className="flex justify-end mt-4">
+                      <span className="inline-flex items-center gap-2 text-label-md font-data-mono text-secondary">
+                        OPEN_CASE_STUDY
+                        <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">
                           arrow_forward
                         </span>
-                      </button>
+                      </span>
                     </div>
                   </div>
                 )}
-              </div>
+              </Link>
             ))}
           </div>
 
@@ -143,8 +122,9 @@ const ProjectsPageContent = () => {
                 Architectural_Note:
               </p>
               <p className="font-body-md text-sm text-on-surface-variant italic leading-relaxed">
-                &ldquo;Each artifact represents a production-grade deployment. Metrics and
-                specifications are drawn from actual system telemetry and post-mortem analyses.&rdquo;
+                &ldquo;Each case study demonstrates measurable, production-grade
+                impact — from performance improvements to team-scale frontend
+                architecture.&rdquo;
               </p>
             </div>
           </div>
@@ -157,4 +137,3 @@ const ProjectsPageContent = () => {
 };
 
 export default ProjectsPageContent;
-

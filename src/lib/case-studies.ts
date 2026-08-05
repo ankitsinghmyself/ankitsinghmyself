@@ -33,8 +33,8 @@ export const caseStudies: CaseStudy[] = [
     slug: "micro-frontend-platform",
     title: "Micro-frontend Platform",
     summary:
-      "Led a modular frontend platform that let multiple teams ship independently while improving performance and platform governance.",
-    role: "Full Stack Lead",
+"Led a modular frontend platform that let multiple teams ship independently while improving performance and platform governance.",
+    role: "Software Engineer",
     company: "Lowe's India",
     period: "2023 - Present",
     tags: [
@@ -243,7 +243,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Performance and Accessibility",
     summary:
       "Improved initial load time by 35% through code splitting, lazy loading, caching, and quality checks guided by Lighthouse and Web Vitals.",
-    role: "Full Stack Engineer",
+    role: "Software Engineer",
     company: "Lowe's India",
     period: "2023 - Present",
     tags: ["Performance", "WCAG 2.1", "Lighthouse"],

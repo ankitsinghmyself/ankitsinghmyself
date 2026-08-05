@@ -31,17 +31,10 @@ function readExperienceConfig() {
   };
 }
 
-function getExperienceYearsLabel(
-  startYear,
-  startMonthIndex,
-  referenceDate = new Date(),
-) {
-  const years =
-    referenceDate.getUTCFullYear() -
-    startYear -
-    (referenceDate.getUTCMonth() < startMonthIndex ? 1 : 0);
-
-  return `${Math.max(years, 0)}+`;
+// Fixed total-experience positioning (6+ years), consistent with
+// src/lib/constants.ts TOTAL_EXPERIENCE_YEARS.
+function getExperienceYearsLabel() {
+  return "6+";
 }
 
 function replaceMarkerBlock(source, markerName, replacement) {

@@ -4,9 +4,9 @@ import ContactPageContent from "./contact-page-content";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Contact | Ankit Singh — Senior Full Stack Software Engineer",
+  title: "Contact | Ankit Singh — Frontend-Focused Full-Stack Software Engineer",
   description:
-    "Interface with the core architect. Submit technical inquiries, project proposals, or system integration requests through the secured communication portal.",
+    "Get in touch with Ankit Singh for frontend architecture, React/Next.js engineering, full-stack roles, or collaboration opportunities.",
 });
 
 export default function ContactPage() {

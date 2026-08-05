@@ -15,11 +15,18 @@ export const neoNav = [
 
 // ─── Blueprint Hero ───
 export const neoHero = {
-  statusBadge: 'FILE_REF: PORTFOLIO_INDEX_2020',
+  statusBadge: "FILE_REF: FRONTEND_FOCUSED_FULLSTACK",
+  heading: "Frontend-Focused Full-Stack Software Engineer",
   tagline:
-    "Specializing in high-concurrency distributed systems and resilient microservices architecture. Engineering precision at every layer of the stack.",
-  ctaPrimary: { label: "VIEW_PROJECTS", href: "#projects" },
-  ctaSecondary: { label: "GET_CV", href: resumeHref },
+    "Software Engineer at Lowe's India with 6 years of experience building scalable web platforms using React, Next.js, TypeScript, Node.js, Java, and Spring Boot.",
+  supportLine:
+    "Specialized in frontend architecture, micro-frontends, BFF services, reusable UI systems, and measurable performance improvements.",
+  ctaPrimary: {
+    label: "View Case Studies",
+    href: "/case-study/micro-frontend-platform",
+  },
+  ctaSecondary: { label: "Download Resume", href: resumeHref },
+  ctaText: { label: "Contact Me", href: "/contact" },
 };
 
 // ─── Blueprint Architecture Layers ───
@@ -32,23 +39,23 @@ export const architectureLayers = [
     iconColor: "text-primary",
   },
   {
-    icon: "sync_alt",
-    label: "Kafka",
-    sublabel: "MSG_BROKER_01",
+    icon: "bolt",
+    label: "Next.js",
+    sublabel: "APP_FRAMEWORK",
     color: "border-primary",
     iconColor: "text-primary",
   },
   {
     icon: "terminal",
-    label: "Spring Boot",
-    sublabel: "APP_RUNTIME",
+    label: "Node.js",
+    sublabel: "BFF_RUNTIME",
     color: "border-secondary",
     iconColor: "text-secondary",
   },
   {
-    icon: "database",
-    label: "MongoDB",
-    sublabel: "STORAGE_ENGINE",
+    icon: "data_object",
+    label: "Spring Boot",
+    sublabel: "BACKEND_SERVICE",
     color: "border-primary",
     iconColor: "text-primary",
   },
@@ -57,55 +64,61 @@ export const architectureLayers = [
 // ─── Blueprint Bento Projects ───
 export const blueprintProjects = [
   {
-    title: "Distributed_Ledger_v2",
-    description: "High-throughput transaction processor with Kafka integration.",
-    tags: ["JAVA", "KAFKA"],
+    title: "Micro_Frontend_Platform",
+    description:
+      "Modular frontend platform enabling independent team deploys with Module Federation.",
+    tags: ["REACT", "MFE", "PERF"],
     colSpan: "md:col-span-2 md:row-span-1",
     rowSpan: "",
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDlbcwBOUSj9deDlCeTJCUa4Il3ttjKzg82bwqQGHg89wZO5b6bELRCP792BEJGXZ8AWJzuhs2ol9XfqKze3wlVz-Efvwhx9Hn7jL3Tqd2U9nSo0nHUaS7M6TamTrodm6cyT9TcIWQnfwXTuByaTKWoEWPqINEbkVnPAikB7Pzgi_73er07HqdG61vbo6e3A6gSgzFMmuR-5CDXZfjkvNUpCXoxW6vjKObU2admTqK3E1E_7MUQJCqLiA",
-    imgAlt: "A clean technical diagram of a microservices architecture showing interconnected nodes with lines and data flow symbols. The style is minimalist blueprint with white and navy colors, featuring subtle secondary orange accents for active paths. High professional lighting and structured layout.",
+    imgAlt: "A clean technical diagram of a micro-frontend architecture showing interconnected UI modules with shared shell and services. Minimalist blueprint style with white and navy colors and subtle orange accents.",
     hasImage: true,
+    href: "/case-study/micro-frontend-platform",
   },
   {
-    title: "Kube_Orchestrator",
-    description: "Custom Kubernetes operator for automated database provisioning and scaling.",
-    tags: ["GO", "K8S", "TERRAFORM"],
+    title: "BFF_Service_Layer",
+    description:
+      "Node.js backend-for-frontend aggregating and normalizing APIs for faster frontend consumption.",
+    tags: ["NODE", "BFF"],
     colSpan: "md:col-span-1 md:row-span-2",
     rowSpan: "",
     image: "",
     hasImage: false,
+    href: "/case-study/backstage-bff-layer",
   },
   {
-    title: "React_Core_UI",
-    description: "Enterprise-grade design system and component library.",
+    title: "UI_Design_System",
+    description: "Enterprise-grade reusable component system and design tokens.",
     tags: ["TS", "REACT"],
     colSpan: "md:col-span-1",
     rowSpan: "",
     image: "",
     hasImage: false,
+    href: "/case-study/performance-and-accessibility",
   },
   {
-    title: "Stream_Pipe",
-    description: "Real-time data ingestion pipeline with MongoDB sink.",
-    tags: ["MONGODB", "SPRING"],
+    title: "Perf_Optimization",
+    description: "Web performance and accessibility audits improving load time by 35%.",
+    tags: ["PERF", "A11Y"],
     colSpan: "md:col-span-1",
     rowSpan: "",
     image: "",
     hasImage: false,
+    href: "/case-study/performance-and-accessibility",
   },
 ];
 
 // ─── Blueprint Stack ───
 export const neoStack = [
   {
-    title: "CORE_ENGINE",
-    icon: "settings",
-    items: ["Java 17+ (LTS)", "Spring Boot 3.x", "ReactJS"],
+    title: "FRONTEND_CORE",
+    icon: "code",
+    items: ["React", "Next.js", "TypeScript"],
   },
   {
-    title: "DATA_INFRA",
+    title: "BACKEND_SERVICES",
     icon: "storage",
-    items: ["Apache Kafka", "MongoDB Atlas", "PostgreSQL"],
+    items: ["Node.js", "Java", "Spring Boot"],
   },
 ];
 

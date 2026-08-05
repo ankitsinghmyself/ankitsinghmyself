@@ -15,7 +15,9 @@ const routes: Array<{
   changeFrequency: ChangeFrequency;
   priority: number;
 }> = [
-  { path: "", changeFrequency: WEEKLY, priority: 1 },
+{ path: "", changeFrequency: WEEKLY, priority: 1 },
+  { path: "/projects", changeFrequency: MONTHLY, priority: 0.9 },
+  { path: "/stack", changeFrequency: MONTHLY, priority: 0.8 },
   { path: "/work", changeFrequency: MONTHLY, priority: 0.8 },
   ...caseStudies.map((study) => ({
     path: `/case-study/${study.slug}`,
