@@ -149,7 +149,7 @@ export const ChatWidget = () => {
           error: true,
         },
       ]);
-} finally {
+    } finally {
       setLoading(false);
     }
   };
@@ -190,9 +190,9 @@ export const ChatWidget = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="ask-ankit-title"
-          className="fixed inset-x-0 bottom-0 z-[95] flex max-h-[85dvh] flex-col rounded-t-2xl border border-border bg-background shadow-2xl sm:inset-auto sm:bottom-5 sm:right-5 sm:h-[560px] sm:w-[400px] sm:rounded-2xl"
+          className="fixed inset-x-2 bottom-2 z-[95] flex max-h-[calc(100dvh-1rem)] min-h-0 flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl sm:bottom-5 sm:right-5 sm:left-auto sm:h-[560px] sm:max-h-[calc(100dvh-2.5rem)] sm:w-[min(400px,calc(100vw-2.5rem))]"
         >
-          <div className="flex items-start justify-between gap-4 border-b border-border p-4">
+          <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border p-4">
 <div>
               <h2 id="ask-ankit-title" className="text-base font-semibold text-foreground">
                 Ask Ankit
@@ -224,7 +224,7 @@ export const ChatWidget = () => {
             </div>
           </div>
 
-          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-4">
+          <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
             {messages.map((message) =>
               message.role === "assistant" && message.error ? (
                 <div key={message.id} className="space-y-2">
@@ -253,10 +253,8 @@ export const ChatWidget = () => {
                 </div>
               </div>
             ) : null}
-          </div>
-
-          {!messages.some((m) => m.role === "user") && !loading ? (
-            <div className="border-t border-border p-4">
+            {!messages.some((m) => m.role === "user") && !loading ? (
+              <div className="mt-3 border-t border-border pt-4">
               <p className="mb-2 text-xs font-medium text-muted-foreground">
                 Try asking:
               </p>
@@ -273,10 +271,11 @@ export const ChatWidget = () => {
                   <JobMatch onEvaluate={handleEvaluate} disabled={loading} />
                 </div>
               ) : null}
-            </div>
-          ) : null}
+              </div>
+            ) : null}
+          </div>
 
-          <div className="border-t border-border p-4">
+          <div className="shrink-0 border-t border-border p-4">
             <div className="flex items-end gap-2">
               <label htmlFor="chat-input" className="sr-only">
                 Ask a question about Ankit

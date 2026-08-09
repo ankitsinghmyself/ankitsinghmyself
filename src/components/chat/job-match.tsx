@@ -19,7 +19,7 @@ export const JobMatch = ({ onEvaluate, disabled }: JobMatchProps) => {
   };
 
   return (
-    <div className="rounded-lg border border-border bg-surface p-4">
+    <div className="min-w-0 max-w-full overflow-hidden rounded-lg border border-border bg-surface p-4">
       <p className="text-sm font-semibold text-foreground">
         Evaluate Ankit for a role
       </p>
@@ -43,13 +43,13 @@ export const JobMatch = ({ onEvaluate, disabled }: JobMatchProps) => {
         maxLength={MAX_JOB_DESCRIPTION_LENGTH}
         rows={3}
         placeholder="e.g. Senior Frontend Engineer — React, TypeScript, Next.js…"
-        className="mt-3 w-full resize-none rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground"
+        className="mt-3 block min-w-0 max-w-full resize-none rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground"
       />
       <button
         type="button"
         onClick={handleSubmit}
         disabled={disabled || !value.trim()}
-        className="mt-3 inline-flex items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-3 inline-flex max-w-full items-center justify-center rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-colors hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50"
       >
         Evaluate match
       </button>

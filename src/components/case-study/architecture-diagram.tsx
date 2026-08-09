@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { ArrowRight } from "lucide-react";
 
 type ArchitectureDiagramProps = {
@@ -24,15 +25,12 @@ export const ArchitectureDiagram = ({
 
       <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
         {nodes.map((node, index) => (
-          <div
-            key={node.title}
-            className="flex flex-1 flex-col items-center gap-3 sm:flex-row"
-          >
-            <div className="flex w-full flex-col items-center justify-center rounded-lg border border-accent/40 bg-surface px-4 py-6 text-center">
-              <span className="text-sm font-semibold text-foreground">
+          <Fragment key={node.title}>
+            <div className="flex min-w-0 flex-1 flex-col items-center justify-center rounded-lg border border-accent/40 bg-surface px-4 py-6 text-center">
+              <span className="break-words text-sm font-semibold text-foreground">
                 {node.title}
               </span>
-              <span className="mt-1 text-xs text-muted-foreground">
+              <span className="mt-1 break-words text-xs text-muted-foreground">
                 {node.subtitle}
               </span>
             </div>
@@ -42,7 +40,7 @@ export const ArchitectureDiagram = ({
                 className="hidden h-5 w-5 shrink-0 text-accent sm:block"
               />
             ) : null}
-          </div>
+          </Fragment>
         ))}
       </div>
     </div>
