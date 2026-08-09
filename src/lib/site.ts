@@ -4,13 +4,13 @@ export const resumeHref =
   process.env.NEXT_PUBLIC_RESUME_URL ??
   "https://drive.google.com/file/d/1cXjUkPhHm7zFPj0dfIUEFkJ1zwCbPW3-/view?usp=sharing";
 
-export const headline = "Frontend-Focused Full-Stack Software Engineer";
+export const headline = "Full-Stack Developer";
 
 export const hero = {
   eyebrow: "Software Engineer at Lowe's India",
-  heading: "Frontend-Focused Full-Stack Software Engineer",
+  heading: "Full-Stack Developer",
   description:
-    "I build scalable, high-performance web platforms using React, Next.js, TypeScript, Node.js, Java, and Spring Boot, with a strong focus on frontend architecture, micro-frontends, developer experience, and web performance.",
+    "I build scalable, high-performance web platforms using React, Next.js, TypeScript, Node.js, Java, and Spring Boot, with a strong focus on frontend architecture, micro-frontends, BFFs, microservices, developer experience, and web performance.",
   location: "Bengaluru, India",
   experienceYears: TOTAL_EXPERIENCE_YEARS,
   primaryCta: { label: "View My Work", href: "#work" },
@@ -162,6 +162,7 @@ export const skillGroups = [
       "Micro-frontends",
       "Module Federation",
       "BFF",
+      "Microservices",
       "Design Systems",
       "Reusable Components",
       "System Design",
