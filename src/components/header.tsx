@@ -2,7 +2,8 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
 
 import { navLinks, resumeHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -10,8 +11,37 @@ import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { Container } from "./ui/container";
 
+const scrollToId = (id: string) => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+};
+
+const useActiveNavTarget = () => {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleNavClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      const id = href.replace(/^#/, "");
+      if (pathname === "/") {
+        e.preventDefault();
+        scrollToId(id);
+      } else {
+        e.preventDefault();
+        router.push(`/${href}`);
+      }
+    },
+    [pathname, router]
+  );
+
+  return { handleNavClick, pathname };
+};
+
 export const MobileNavigation = () => {
   const [open, setOpen] = useState(false);
+  const { handleNavClick, pathname } = useActiveNavTarget();
 
   useEffect(() => {
     if (!open) return;
@@ -53,8 +83,11 @@ export const MobileNavigation = () => {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
-                    href={link.href}
-                    onClick={() => setOpen(false)}
+                    href={pathname === "/" ? link.href : `/${link.href}`}
+                    onClick={(e) => {
+                      handleNavClick(e, link.href);
+                      setOpen(false);
+                    }}
                     className="block rounded-md px-4 py-3 text-lg font-medium text-foreground transition-colors hover:bg-surface-subtle"
                   >
                     {link.label}
@@ -75,11 +108,27 @@ export const MobileNavigation = () => {
 };
 
 export const Header = () => {
+  const { handleNavClick, pathname } = useActiveNavTarget();
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const id = window.location.hash.replace(/^#/, "");
+    if (!id) return;
+    const timer = setTimeout(() => scrollToId(id), 100);
+    return () => clearTimeout(timer);
+  }, [pathname]);
+
   return (
     <header className="sticky top-0 z-[100] border-b border-border bg-background/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
         <Link
           href="/"
+          onClick={(e) => {
+            if (pathname === "/" && window.location.hash) {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
           className="flex items-center gap-2 text-lg font-semibold tracking-tight text-foreground"
         >
           <span
@@ -98,7 +147,8 @@ export const Header = () => {
           {navLinks.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={pathname === "/" ? link.href : `/${link.href}`}
+              onClick={(e) => handleNavClick(e, link.href)}
               className={cn(
                 "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               )}
@@ -115,7 +165,7 @@ export const Header = () => {
             variant="secondary"
             className="px-4 py-2 text-sm"
           >
-            Resume
+            View Resume
           </Button>
         </div>
 

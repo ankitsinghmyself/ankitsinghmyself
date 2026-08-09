@@ -1,6 +1,6 @@
 type SkillGroupProps = {
   title: string;
-  items: string[];
+  items: readonly string[];
 };
 
 export const SkillGroup = ({ title, items }: SkillGroupProps) => {

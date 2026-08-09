@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
+import { ChatProvider } from "@/components/chat/chat-provider";
 import { constructMetadata } from "@/lib/metadata";
 
 import "./globals.css";
@@ -46,6 +47,7 @@ export default function RootLayout({
         {children}
         {enableAnalytics ? <Analytics /> : null}
         {enableSpeedInsights ? <SpeedInsights /> : null}
+        <ChatProvider />
       </body>
     </html>
   );

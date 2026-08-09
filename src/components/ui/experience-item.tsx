@@ -3,7 +3,7 @@ type ExperienceItemProps = {
   role: string;
   period: string;
   summary: string;
-  bullets: string[];
+  bullets: readonly string[];
   isLast?: boolean;
 };
 

@@ -11,14 +11,14 @@ type MetadataProps = {
   image?: string;
 };
 
-const DEFAULT_TITLE = "Ankit Singh | Frontend-Focused Full-Stack Software Engineer";
+const DEFAULT_TITLE = "Ankit Singh | Software Engineer — Frontend-Focused Full-Stack";
 const DEFAULT_DESCRIPTION =
-  "Portfolio of Ankit Singh, a Software Engineer at Lowe's India with 6 years of experience in React, Next.js, TypeScript, Node.js, Java, Spring Boot, micro-frontends, and web performance.";
+  "Software Engineer at Lowe's India with 6 years of experience building scalable web platforms using React, Next.js, TypeScript, Node.js, Java, Spring Boot, micro-frontends, and BFF architecture.";
 
 const DEFAULT_KEYWORDS = [
   "Ankit Singh",
-  "frontend-focused full-stack software engineer",
-  "software engineer",
+  "Software Engineer",
+  "frontend-focused full-stack",
   "frontend engineer",
   "React developer",
   "Next.js developer",
