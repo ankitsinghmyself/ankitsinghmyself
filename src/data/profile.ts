@@ -1,14 +1,15 @@
 export const profile = {
   name: "Ankit Singh",
   officialTitle: "Software Engineer",
-  positioning: "Software Engineer — Frontend-Focused Full-Stack",
+  positioning:
+    "Full-Stack Engineer",
   company: "Lowe's India",
   location: "Bengaluru, India",
   totalExperienceYears: "6",
   frontendExperienceYears: "5+",
   javaSpringBootExperienceYears: "approximately 2",
   professionalSummary:
-    "Software Engineer — Frontend-Focused Full-Stack. I build scalable, high-performance web platforms using React, Next.js, TypeScript, Node.js, Java, and Spring Boot, with deep experience in frontend architecture, micro-frontends, developer platforms, BFF services, and web performance.",
+    "Full-Stack Engineer. I build scalable, high-performance web platforms using React, Next.js, TypeScript, Node.js, Java, and Spring Boot, with deep experience in frontend architecture, micro-frontends, developer platforms, BFF services, and web performance.",
   coreStrengths: [
     "React.js",
     "Next.js",
@@ -30,7 +31,8 @@ export const profile = {
     "Spring Boot backend services (complementary skills)",
   ],
   verifiedMetrics: {
-    engineersSupported: "2,000+ engineers supported through an internal developer platform",
+    engineersSupported:
+      "2,000+ engineers supported through an internal developer platform",
     teamsEnabled: "15+ teams enabled through scalable frontend architecture",
     coreWebVitalsImprovement: "Up to 45% Core Web Vitals improvement",
     apiLatencyReduction: "40% API latency reduction",

@@ -8,13 +8,14 @@ export const resumeHref =
   process.env.NEXT_PUBLIC_RESUME_URL ??
   "https://drive.google.com/file/d/1cXjUkPhHm7zFPj0dfIUEFkJ1zwCbPW3-/view?usp=sharing";
 
-export const headline = "Software Engineer — Frontend-Focused Full-Stack";
+export const headline =
+  "Full-Stack Engineer";
 
 export const hero = {
   eyebrow: "Software Engineer at Lowe's India",
-  heading: "Software Engineer — Frontend-Focused Full-Stack",
+  heading: "Full-Stack Engineer",
   description:
-    "I build scalable, high-performance web platforms using React, Next.js, TypeScript, Node.js, Java, and Spring Boot, with deep experience in frontend architecture, micro-frontends, developer platforms, BFF services, and web performance.",
+    "I build scalable web platforms with React, Next.js, and TypeScript, combining deep frontend architecture expertise with Node.js, Java, and Spring Boot backend experience.",
   location: profile.contact.location,
   experienceYears: getExperienceYearsLabel(),
   primaryCta: { label: "View My Work", href: "#work" },

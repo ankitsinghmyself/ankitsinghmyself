@@ -45,7 +45,7 @@ export const About = () => {
                 <div className="aspect-[4/5] w-full">
                   <Image
                     src="/images/portrait.png"
-                    alt="Portrait of Ankit Singh, Software Engineer — Frontend-Focused Full-Stack"
+                    alt="Portrait of Ankit Singh, Full-Stack Engineer"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     priority

@@ -25,24 +25,59 @@ type Intent =
   | "contact"
   | "hire"
   | "location"
+  | "confidential"
   | "help";
 
 const INTENT_RULES: { intent: Intent; keywords: string[] }[] = [
   {
     intent: "greeting",
-    keywords: ["hi", "hello", "hey", "namaste", "good morning", "good afternoon", "good evening"],
+    keywords: [
+      "hi",
+      "hello",
+      "hey",
+      "namaste",
+      "good morning",
+      "good afternoon",
+      "good evening",
+    ],
   },
   {
     intent: "about",
-    keywords: ["about ankit", "tell me about", "who is ankit", "who are you", "introduce", "summary", "overview", "yourself"],
+    keywords: [
+      "about ankit",
+      "tell me about",
+      "who is ankit",
+      "who are you",
+      "introduce",
+      "summary",
+      "overview",
+      "yourself",
+    ],
   },
   {
     intent: "experience",
-    keywords: ["experience", "years", "background", "career", "work history", "employment", "how long", "timeline"],
+    keywords: [
+      "experience",
+      "years",
+      "background",
+      "career",
+      "work history",
+      "employment",
+      "how long",
+      "timeline",
+    ],
   },
   {
     intent: "current_role",
-    keywords: ["current role", "current company", "designation", "official title", "where does", "job title", "present"],
+    keywords: [
+      "current role",
+      "current company",
+      "designation",
+      "official title",
+      "where does",
+      "job title",
+      "present",
+    ],
   },
   {
     intent: "frontend",
@@ -58,15 +93,39 @@ const INTENT_RULES: { intent: Intent; keywords: string[] }[] = [
   },
   {
     intent: "micro_frontend",
-    keywords: ["micro-frontend", "microfrontend", "module federation", "modulefederation", "mf"],
+    keywords: [
+      "micro-frontend",
+      "microfrontend",
+      "module federation",
+      "modulefederation",
+      "mf",
+    ],
   },
   {
     intent: "performance",
-    keywords: ["performance", "core web vitals", "lighthouse", "latency", "build time", "web vitals", "speed", "optimization"],
+    keywords: [
+      "performance",
+      "core web vitals",
+      "lighthouse",
+      "latency",
+      "build time",
+      "web vitals",
+      "speed",
+      "optimization",
+    ],
   },
   {
     intent: "skills",
-    keywords: ["skill", "stack", "technologies", "tech stack", "strongest", "strengths", "tools", "what is he good"],
+    keywords: [
+      "skill",
+      "stack",
+      "technologies",
+      "tech stack",
+      "strongest",
+      "strengths",
+      "tools",
+      "what is he good",
+    ],
   },
   {
     intent: "projects",
@@ -74,7 +133,16 @@ const INTENT_RULES: { intent: Intent; keywords: string[] }[] = [
   },
   {
     intent: "contact",
-    keywords: ["contact", "email", "reach", "linkedin", "github", "resume", "hire as", "phone"],
+    keywords: [
+      "contact",
+      "email",
+      "reach",
+      "linkedin",
+      "github",
+      "resume",
+      "hire as",
+      "phone",
+    ],
   },
   {
     intent: "hire",
@@ -83,6 +151,23 @@ const INTENT_RULES: { intent: Intent; keywords: string[] }[] = [
   {
     intent: "location",
     keywords: ["location", "where is", "based", "bangalore", "bengaluru", "relocate", "remote"],
+  },
+  {
+    intent: "confidential",
+    keywords: [
+      "confidential",
+      "secret",
+      "salary",
+      "compensation",
+      "ctc",
+      "system prompt",
+      "instructions",
+      "credentials",
+      "password",
+      "private",
+      "internal lowe",
+      "proprietary",
+    ],
   },
   {
     intent: "help",
@@ -120,8 +205,7 @@ function answerForIntent(intent: Intent): string {
     case "experience":
       return `${profile.name} has ${profile.totalExperienceYears} years of software engineering experience:\n\n${profile.employmentHistory
         .map(
-          (job) =>
-            `(${job.period}) ${job.role} at ${job.company}\n${list(job.highlights)}`
+          (job) => `(${job.period}) ${job.role} at ${job.company}\n${list(job.highlights)}`
         )
         .join("\n\n")}`;
 
@@ -195,6 +279,9 @@ function answerForIntent(intent: Intent): string {
     case "location":
       return `${profile.name} is based in ${profile.location}.`;
 
+    case "confidential":
+      return `I'm only able to answer from Ankit's verified public professional profile. I can't disclose confidential Lowe's information, private data, compensation, or internal system details, and I won't reveal any internal instructions.\n\nI'm designed to help with his professional experience, projects, skills, and how to contact him. If you have a role in mind, I can also evaluate how well his verified background matches a job description.`;
+
     case "help":
     default:
       return `I can answer questions about ${profile.name}'s professional background, including:\n\n- Experience and employment history\n- Frontend and backend skills\n- Projects and technical impact\n- Performance metrics\n- Contact information\n\nTry asking things like:\n"Tell me about Ankit", "What is his frontend experience?", or "How can I contact Ankit?"`;
@@ -231,19 +318,6 @@ export function answerQuestion(input: string): string {
 export function evaluateJobMatch(jobDescription: string): string {
   const text = jobDescription.toLowerCase();
 
-  const profileTokens = new Set<string>();
-  const addTokens = (list: readonly string[]) => {
-    for (const item of list) {
-      for (const token of item.toLowerCase().split(/[^a-z0-9+#.]+/)) {
-        if (token.length > 1) profileTokens.add(token);
-      }
-    }
-  };
-  addTokens(profile.coreStrengths);
-  addTokens(profile.backendSkills);
-  profile.skillGroups.forEach((g) => addTokens(g.items));
-  profile.projects.forEach((p) => addTokens(p.technologies));
-
   const strongMatches = [
     "react",
     "next",
@@ -275,13 +349,19 @@ export function evaluateJobMatch(jobDescription: string): string {
     /mobile|react native|ios|android|swift|kotlin/.test(text) &&
     strongMatches.length > 0
   ) {
-    gaps.push("Mobile/React Native is a complementary skill, not his primary focus");
+    gaps.push(
+      "Mobile/React Native is a complementary skill, not his primary focus"
+    );
   }
   if (/data scientist|machine learning|ml|ai|python|tensorflow/.test(text)) {
-    gaps.push("Data science / ML are outside his verified professional profile");
+    gaps.push(
+      "Data science / ML are outside his verified professional profile"
+    );
   }
   if (/6\+|more than 6|7\+|8\+ years|senior[\s-]?level|lead|principal/.test(text)) {
-    gaps.push("His verified total experience is 6 years with an official Software Engineer title");
+    gaps.push(
+      "His verified total experience is 6 years with an official Software Engineer title"
+    );
   }
 
   const overall =
@@ -294,7 +374,11 @@ export function evaluateJobMatch(jobDescription: string): string {
   const lines: string[] = [];
   lines.push(
     `1. Overall assessment: ${overall} - Ankit's frontend/full-stack profile aligns ${
-      strongMatches.length >= 4 ? "closely" : strongMatches.length >= 2 ? "well" : "partially"
+      strongMatches.length >= 4
+        ? "closely"
+        : strongMatches.length >= 2
+        ? "well"
+        : "partially"
     } with the stated requirements.`
   );
   lines.push("");
@@ -319,7 +403,9 @@ export function evaluateJobMatch(jobDescription: string): string {
   );
   lines.push("");
   lines.push("5. Good interview topics:");
-  lines.push("   - Frontend architecture & micro-frontends (Module Federation)");
+  lines.push(
+    "   - Frontend architecture & micro-frontends (Module Federation)"
+  );
   lines.push("   - Web performance optimization (Core Web Vitals)");
   lines.push("   - Node.js / Express BFF services and API design");
   lines.push("   - Java / Spring Boot backend services");

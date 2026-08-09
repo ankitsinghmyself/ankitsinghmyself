@@ -31,10 +31,10 @@ function readExperienceConfig() {
   };
 }
 
-// Fixed total-experience positioning (6+ years), consistent with
+// Fixed total-experience positioning (6 years), consistent with
 // src/lib/constants.ts TOTAL_EXPERIENCE_YEARS.
 function getExperienceYearsLabel() {
-  return "6+";
+  return "6";
 }
 
 function replaceMarkerBlock(source, markerName, replacement) {

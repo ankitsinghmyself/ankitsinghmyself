@@ -11,7 +11,8 @@ type MetadataProps = {
   image?: string;
 };
 
-const DEFAULT_TITLE = "Ankit Singh | Software Engineer — Frontend-Focused Full-Stack";
+const DEFAULT_TITLE =
+  "Ankit Singh | Full-Stack Engineer";
 const DEFAULT_DESCRIPTION =
   "Software Engineer at Lowe's India with 6 years of experience building scalable web platforms using React, Next.js, TypeScript, Node.js, Java, Spring Boot, micro-frontends, and BFF architecture.";
 

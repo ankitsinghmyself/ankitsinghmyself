@@ -15,7 +15,7 @@ export const Footer = () => {
             Ankit&nbsp;Singh
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Software Engineer — Frontend-Focused Full-Stack
+            Full-Stack Engineer
           </p>
         </div>
 

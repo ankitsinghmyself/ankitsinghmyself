@@ -17,7 +17,7 @@ export const personJsonLd = {
   name: "Ankit Singh",
   jobTitle: "Software Engineer",
   description:
-    "Software Engineer — Frontend-Focused Full-Stack at Lowe's India with 6 years of experience in React, Next.js, TypeScript, Node.js, Java, Spring Boot, micro-frontends, and web performance.",
+    "Full-Stack Engineer at Lowe's India with 6 years of experience in React, Next.js, TypeScript, Node.js, Java, Spring Boot, micro-frontends, and web performance.",
   url: SITE_URL,
   email: `mailto:${CONTACT_EMAIL}`,
   address: {
@@ -49,7 +49,7 @@ export const personJsonLd = {
 export const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  name: "Ankit Singh | Software Engineer — Frontend-Focused Full-Stack",
+  name: "Ankit Singh | Full-Stack Engineer",
   description:
     "Software Engineer at Lowe's India with 6 years of experience building scalable web platforms using React, Next.js, TypeScript, Node.js, Java, Spring Boot, micro-frontends, and BFF architecture.",
   url: SITE_URL,
