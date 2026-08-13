@@ -11,7 +11,6 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import {
-  SiAmazonwebservices,
   SiDocker,
   SiJavascript,
   SiMongodb,
@@ -34,7 +33,7 @@ type OrbitNodeData = {
 };
 
 const icons = {
-  aws: SiAmazonwebservices,
+  aws: CloudCog,
   docker: SiDocker,
   git: GitBranch,
   javascript: SiJavascript,
