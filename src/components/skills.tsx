@@ -1,8 +1,6 @@
-import { skillGroups } from "@/lib/site";
-
 import { Container } from "./ui/container";
 import { SectionHeading } from "./ui/section-heading";
-import { SkillGroup } from "./ui/skill-group";
+import { NodeSkillsOrbit } from "./node-skills-orbit";
 
 export const Skills = () => {
   return (
@@ -13,11 +11,7 @@ export const Skills = () => {
           title="The tools and technologies I use"
           description="A focused toolkit for building fast, accessible, and scalable web applications, from interface to API."
         />
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2">
-          {skillGroups.map((group) => (
-            <SkillGroup key={group.title} {...group} />
-          ))}
-        </div>
+        <NodeSkillsOrbit />
       </Container>
     </section>
   );
