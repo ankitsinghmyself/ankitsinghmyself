@@ -7,9 +7,8 @@ export const profile = {
   location: "Bengaluru, India",
   totalExperienceYears: "6",
   frontendExperienceYears: "5+",
-  javaSpringBootExperienceYears: "approximately 2",
   professionalSummary:
-    "Full-Stack Engineer. I build scalable, high-performance web platforms using React, Next.js, TypeScript, Node.js, Java, and Spring Boot, with deep experience in frontend architecture, micro-frontends, developer platforms, BFF services, and web performance.",
+    "Full-Stack Engineer. I build scalable, high-performance web platforms using React, Next.js, TypeScript, Node.js, and NestJS, with deep experience in frontend architecture, micro-frontends, developer platforms, BFF services, and web performance.",
   coreStrengths: [
     "React.js",
     "Next.js",
@@ -24,12 +23,10 @@ export const profile = {
     "Backend-for-Frontend architecture",
     "Node.js",
     "Express.js",
+    "NestJS",
     "API integration",
   ],
-  backendSkills: [
-    "Java",
-    "Spring Boot backend services (complementary skills)",
-  ],
+  backendSkills: ["Node.js", "Express.js", "NestJS", "REST APIs", "GraphQL", "Redis"],
   verifiedMetrics: {
     engineersSupported:
       "2,000+ engineers supported through an internal developer platform",
@@ -48,7 +45,7 @@ export const profile = {
         "Architected a React and Module Federation micro-frontend platform enabling 15+ teams to deploy independently.",
         "Designed and implemented Node.js and Express.js BFF services, reducing API latency by 40%.",
         "Improved Core Web Vitals by up to 45% and reduced frontend build time by approximately 35%.",
-        "Contributed to Java and Spring Boot backend services, conducted code reviews, and mentored engineers.",
+        "Built and maintained Node.js backend services, conducted code reviews, and mentored engineers.",
       ],
     },
     {
@@ -100,11 +97,10 @@ export const profile = {
         "A performance-focused architecture combining optimized frontend delivery with backend data aggregation.",
       technologies: [
         "Node.js",
-        "Express.js",
+        "NestJS",
         "React",
         "Redis",
-        "Java",
-        "Spring Boot",
+        "Next.js",
       ],
     },
   ],
@@ -129,8 +125,7 @@ export const profile = {
       items: [
         "Node.js",
         "Express.js",
-        "Java",
-        "Spring Boot",
+        "NestJS",
         "REST APIs",
         "GraphQL",
         "Redis",

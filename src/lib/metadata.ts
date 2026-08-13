@@ -14,7 +14,7 @@ type MetadataProps = {
 const DEFAULT_TITLE =
   "Ankit Singh | Full-Stack Engineer";
 const DEFAULT_DESCRIPTION =
-  "Software Engineer at Lowe's India with 6 years of experience building scalable web platforms using React, Next.js, TypeScript, Node.js, Java, Spring Boot, micro-frontends, and BFF architecture.";
+  "Full-Stack Engineer at Lowe's India with 6 years of experience building scalable web platforms using React, Next.js, TypeScript, Node.js, NestJS, micro-frontends, and BFF architecture.";
 
 const DEFAULT_KEYWORDS = [
   "Ankit Singh",
@@ -30,10 +30,9 @@ const DEFAULT_KEYWORDS = [
   "BFF architecture",
   "backend-for-frontend",
   "Node.js developer",
+  "NestJS developer",
   "web performance",
   "Core Web Vitals",
-  "Java developer",
-  "Spring Boot developer",
 ];
 
 function absoluteUrl(path = "/") {

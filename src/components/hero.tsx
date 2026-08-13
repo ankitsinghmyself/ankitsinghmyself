@@ -1,17 +1,11 @@
 import { ArrowRight, MapPin } from "lucide-react";
-import { SiReact, SiNodedotjs, SiSpringboot } from "react-icons/si";
 
 import { hero } from "@/lib/site";
 
 import { Button } from "./ui/button";
 import { Container } from "./ui/container";
 import { SocialLinks } from "./ui/social-links";
-
-const stackIcons = [
-  { name: "React", icon: SiReact, color: "text-[#61DAFB]" },
-  { name: "Node.js", icon: SiNodedotjs, color: "text-[#5FA04E]" },
-  { name: "Spring Boot", icon: SiSpringboot, color: "text-[#6DB33F]" },
-];
+import { StackFlow } from "./stack-flow";
 
 export const Hero = () => {
   return (
@@ -64,28 +58,7 @@ export const Hero = () => {
             aria-label="Technology stack"
             className="hidden items-center justify-center lg:flex"
           >
-            <div className="flex flex-wrap items-center justify-center gap-6">
-              {stackIcons.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <span key={item.name} className="flex items-center gap-6">
-                    {index > 0 && (
-                      <span className="font-mono text-3xl text-accent" aria-hidden="true">
-                        +
-                      </span>
-                    )}
-                    <span className="flex flex-col items-center gap-3">
-                      <span className="flex h-20 w-20 items-center justify-center rounded-xl border border-border bg-surface-raised">
-                        <Icon className={`h-11 w-11 ${item.color}`} aria-hidden="true" />
-                      </span>
-<span className="text-sm font-semibold text-foreground">
-                        {item.name}
-                      </span>
-                    </span>
-                  </span>
-                );
-              })}
-            </div>
+            <StackFlow />
           </aside>
         </div>
       </Container>

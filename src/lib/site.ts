@@ -15,7 +15,7 @@ export const hero = {
   eyebrow: "Software Engineer at Lowe's India",
   heading: "Full-Stack Engineer",
   description:
-    "I build scalable web platforms with React, Next.js, and TypeScript, combining deep frontend architecture expertise with Node.js, Java, and Spring Boot backend experience.",
+    "I build scalable web platforms with React, Next.js, TypeScript, Node.js, and NestJS, combining frontend architecture expertise with end-to-end product development.",
   location: profile.contact.location,
   experienceYears: getExperienceYearsLabel(),
   primaryCta: { label: "View My Work", href: "#work" },
@@ -53,11 +53,11 @@ export const about = {
   heading: "I build fast, scalable web products with a frontend-first mindset.",
   paragraphs: [
     "I am a Software Engineer at Lowe's India with 6 years of experience building scalable web products and engineering platforms. My core strength is frontend engineering, with 5+ years of experience using React.js, Next.js, JavaScript, and TypeScript.",
-    "Over the past 2 years, I have also worked with Java and Spring Boot backend services. This frontend-first full-stack experience helps me build complete solutions across user interfaces, APIs, data flow, performance, and deployment.",
+    "I build full-stack solutions with Node.js, NestJS, and modern APIs. This experience helps me deliver complete products across user interfaces, APIs, data flow, performance, and deployment.",
   ],
   highlights: [
     { title: "Frontend Architecture", detail: "Micro-frontends, design systems, and reusable UI at team scale." },
-    { title: "Full-Stack Product Engineering", detail: "Node/Express BFFs and Java/Spring Boot services." },
+    { title: "Full-Stack Product Engineering", detail: "Node.js, NestJS, Express BFFs, and APIs." },
     { title: "Web Performance", detail: "Measurable Core Web Vitals and payload improvements." },
   ],
 };
@@ -118,7 +118,7 @@ export const featuredWork = [
       { label: "API latency", value: "40% lower" },
       { label: "Core Web Vitals", value: "Up to 45% better" },
     ],
-    technologies: ["Node.js", "Express.js", "React", "Redis", "Java", "Spring Boot"],
+    technologies: ["Node.js", "NestJS", "React", "Next.js", "Redis"],
   },
 ];
 
@@ -128,7 +128,7 @@ export const contact = {
   eyebrow: "Contact",
   heading: "Let's build something meaningful",
   description:
-    "I'm open to discussing frontend architecture, full-stack product engineering, React, Next.js, Java, and Spring Boot opportunities. If you are hiring or would like to connect, I'd be glad to talk.",
+    "I'm open to discussing frontend architecture and full-stack product engineering with React, Next.js, Node.js, and NestJS. If you are hiring or would like to connect, I'd be glad to talk.",
   email: CONTACT_EMAIL,
   location: "Bengaluru, India",
   availability: "Open to opportunities",

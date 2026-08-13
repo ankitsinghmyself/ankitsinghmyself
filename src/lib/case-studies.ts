@@ -204,7 +204,7 @@ export const caseStudies: CaseStudy[] = [
     role: "Software Engineer",
     company: "Lowe's India",
     period: "2023 – Present",
-    technologies: ["Node.js", "Express.js", "React", "Redis", "Java", "Spring Boot"],
+    technologies: ["Node.js", "NestJS", "Express.js", "React", "Next.js", "Redis"],
     metrics: [
       { label: "API latency", value: "40% lower" },
       { label: "Core Web Vitals", value: "Up to 45% better" },
@@ -215,7 +215,7 @@ export const caseStudies: CaseStudy[] = [
       nodes: [
         { title: "Client UI", subtitle: "React / Next.js" },
         { title: "BFF Layer", subtitle: "Node.js + Express + Redis" },
-        { title: "Upstream APIs", subtitle: "Java / Spring Boot services" },
+        { title: "Upstream APIs", subtitle: "Node.js / NestJS services" },
       ],
     },
     overview:
@@ -231,7 +231,7 @@ export const caseStudies: CaseStudy[] = [
       "Caching could not serve stale data in critical flows.",
     ],
     architecture:
-      "The BFF sits between the client UI and upstream Java and Spring Boot services. It aggregates and normalizes responses, applies Redis caching, and exposes a single, stable contract to the frontend. This reduced round-trips and payload size while centralizing error handling and caching.",
+      "The BFF sits between the client UI and upstream Node.js and NestJS services. It aggregates and normalizes responses, applies Redis caching, and exposes a single, stable contract to the frontend. This reduced round-trips and payload size while centralizing error handling and caching.",
     technicalDecisions: [
       {
         title: "BFF aggregation",
@@ -272,7 +272,7 @@ export const caseStudies: CaseStudy[] = [
       "Frontend and backend work together — the biggest wins came from optimizing both layers.",
     ],
     collaborative:
-      "This was a collaborative effort. I built the BFF and frontend optimizations while working closely with Java and Spring Boot backend engineers on the upstream services and with product teams on the frontend surfaces.",
+      "This was a collaborative effort. I built the BFF and frontend optimizations while working closely with backend engineers on the upstream Node.js and NestJS services and with product teams on the frontend surfaces.",
   },
 ];
 

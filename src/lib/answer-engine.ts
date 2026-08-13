@@ -16,7 +16,7 @@ type Intent =
   | "experience"
   | "current_role"
   | "frontend"
-  | "java_spring"
+  | "backend"
   | "lowe"
   | "micro_frontend"
   | "performance"
@@ -84,8 +84,8 @@ const INTENT_RULES: { intent: Intent; keywords: string[] }[] = [
     keywords: ["frontend", "front-end", "react", "next.js", "nextjs", "typescript", "ui"],
   },
   {
-    intent: "java_spring",
-    keywords: ["java", "spring boot", "springboot", "backend", "spring"],
+    intent: "backend",
+    keywords: ["node.js", "node", "nestjs", "nest.js", "express", "backend"],
   },
   {
     intent: "lowe",
@@ -200,7 +200,7 @@ function answerForIntent(intent: Intent): string {
       return `Hi! I'm Ask Ankit, an assistant built around Ankit Singh's verified portfolio. I can tell you about his experience, skills, projects, engineering impact, and how to contact him. What would you like to know?`;
 
     case "about":
-      return `${profile.name} is a ${profile.officialTitle} (${profile.positioning}) currently at ${profile.company}, based in ${profile.location}. He has ${profile.totalExperienceYears} years of total software engineering experience, including ${profile.frontendExperienceYears} years of frontend experience and ${profile.javaSpringBootExperienceYears} years with Java and Spring Boot.\n\n${profile.professionalSummary}`;
+      return `${profile.name} is a ${profile.officialTitle} (${profile.positioning}) currently at ${profile.company}, based in ${profile.location}. He has ${profile.totalExperienceYears} years of total software engineering experience, including ${profile.frontendExperienceYears} years of frontend experience.\n\n${profile.professionalSummary}`;
 
     case "experience":
       return `${profile.name} has ${profile.totalExperienceYears} years of software engineering experience:\n\n${profile.employmentHistory
@@ -219,8 +219,8 @@ function answerForIntent(intent: Intent): string {
         profile.skillGroups.find((g) => g.title === "Frontend")?.items ?? []
       )}`;
 
-    case "java_spring":
-      return `Alongside his frontend work, ${profile.name} has ${profile.javaSpringBootExperienceYears} of experience contributing to Java and Spring Boot backend services (complementary skills). Detail:\n${list(
+    case "backend":
+      return `${profile.name} builds full-stack products with Node.js, NestJS, and Express. Backend skills:\n${list(
         profile.backendSkills
       )}`;
 
@@ -408,7 +408,7 @@ export function evaluateJobMatch(jobDescription: string): string {
   );
   lines.push("   - Web performance optimization (Core Web Vitals)");
   lines.push("   - Node.js / Express BFF services and API design");
-  lines.push("   - Java / Spring Boot backend services");
+  lines.push("   - Node.js, NestJS, and Express backend services");
 
   return lines.join("\n");
 }

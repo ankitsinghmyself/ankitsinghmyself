@@ -2,7 +2,7 @@ export const SUGGESTED_QUESTIONS = [
   "Tell me about Ankit",
   "What has he built at Lowe's?",
   "What is his frontend experience?",
-  "What is his Java & Spring Boot experience?",
+  "What is his Node.js & NestJS experience?",
   "Tell me about his micro-frontend work",
   "What performance improvements has he delivered?",
   "Why should we hire Ankit?",
