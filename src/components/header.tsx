@@ -76,7 +76,7 @@ export const MobileNavigation = () => {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="fixed inset-0 top-16 z-50 border-t border-border bg-background"
+          className="absolute inset-x-0 top-full z-[200] h-[calc(100dvh-4rem)] overflow-hidden border-t border-border bg-background"
         >
           <div className="container-page flex h-full flex-col gap-2 overflow-y-auto py-6">
             <ul className="flex flex-col gap-1">

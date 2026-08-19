@@ -22,7 +22,7 @@ import {
   SiRedux,
   SiTypescript,
 } from "react-icons/si";
-import { Braces, CloudCog, GitBranch, Network } from "lucide-react";
+import { Braces, CloudCog, GitBranch, Network, UserRound } from "lucide-react";
 
 type OrbitNodeData = {
   accent: string;
@@ -64,6 +64,9 @@ const skillDefinitions: Array<Omit<OrbitNodeData, "targetSide"> & { id: string; 
   { id: "aws", label: "AWS", icon: "aws", accent: "#FF9900", description: "Cloud infrastructure", x: 142, y: 68 },
   { id: "api", label: "REST & GraphQL", icon: "api", accent: "#E535AB", description: "API design", x: 250, y: 152 },
   { id: "tooling", label: "Git & CI/CD", icon: "git", accent: "#F05032", description: "Reliable delivery", x: 122, y: 360 },
+  { id: "graphql", label: "GraphQL", icon: "api", accent: "#E535AB", description: "Flexible APIs", x: 342, y: 730 },
+  { id: "ssr", label: "SSR", icon: "architecture", accent: "#61DAFB", description: "Server-rendered apps", x: 610, y: 730 },
+  { id: "bem", label: "BEM", icon: "architecture", accent: "#F7DF1E", description: "CSS architecture", x: 850, y: 80 },
 ];
 
 function sideTowardCenter(x: number, y: number): Position {
@@ -93,14 +96,11 @@ const OrbitSkillNode = ({ data }: NodeProps<Node<OrbitNodeData>>) => {
 };
 
 const HubNode = () => (
-  <div className="relative flex h-44 w-44 flex-col items-center justify-center rounded-full border border-cyan-300/25 bg-[#111827]/90 text-center shadow-[0_0_55px_rgba(34,211,238,0.14)]">
+  <div className="relative flex h-24 w-24 flex-col items-center justify-center rounded-full border border-cyan-300/25 bg-[#111827]/90 text-center shadow-[0_0_55px_rgba(34,211,238,0.14)]">
     {[Position.Top, Position.Right, Position.Bottom, Position.Left].map((position) => (
       <Handle key={position} id={position} type="source" position={position} className="!h-2 !w-2 !border-0 !bg-cyan-300" />
     ))}
-    <span className="text-center">
-      <span className="block text-[10px] font-medium uppercase tracking-[0.26em] text-cyan-200">Full-Stack</span>
-      <span className="mt-2 block text-lg font-bold text-white">Engineer</span>
-    </span>
+    <UserRound className="h-8 w-8 animate-pulse text-cyan-300" strokeWidth={1.5} aria-hidden="true" />
   </div>
 );
 

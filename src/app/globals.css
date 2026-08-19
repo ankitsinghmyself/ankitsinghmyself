@@ -33,6 +33,12 @@
 
   body {
     background-color: hsl(var(--background));
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.12) 1px, transparent 1px),
+      radial-gradient(circle at 75% 0%, hsl(var(--accent) / 0.1), transparent 32rem);
+    background-size: 64px 64px, 64px 64px, 100% 100%;
+    background-attachment: fixed;
     color: hsl(var(--foreground));
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;

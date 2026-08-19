@@ -20,6 +20,9 @@ export const profile = {
     "Reusable component systems",
     "Design systems",
     "Web performance",
+    "GraphQL",
+    "SSR",
+    "BEM",
     "Backend-for-Frontend architecture",
     "Node.js",
     "Express.js",
@@ -118,6 +121,8 @@ export const profile = {
         "Responsive Design",
         "Accessibility",
         "Web Performance",
+        "SSR",
+        "BEM",
       ],
     },
     {

@@ -40,7 +40,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-background text-foreground antialiased">
+      <body suppressHydrationWarning className="bg-background text-foreground antialiased">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
