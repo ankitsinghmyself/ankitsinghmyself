@@ -9,11 +9,11 @@ export const resumeHref =
   "https://drive.google.com/file/d/1cXjUkPhHm7zFPj0dfIUEFkJ1zwCbPW3-/view?usp=sharing";
 
 export const headline =
-  "Full-Stack Engineer";
+  "Software Engineer";
 
 export const hero = {
   eyebrow: "Software Engineer at Lowe's India",
-  heading: "Full-Stack Engineer",
+  heading: "Software Engineer",
   description:
     "I build scalable web platforms with React, Next.js, TypeScript, Node.js, and NestJS, combining frontend architecture expertise with end-to-end product development.",
   location: profile.contact.location,
