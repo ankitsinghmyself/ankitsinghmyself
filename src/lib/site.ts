@@ -15,7 +15,7 @@ export const hero = {
   eyebrow: "Software Engineer at Lowe's India",
   heading: "Software Engineer",
   description:
-    "I build scalable web platforms with React, Next.js, TypeScript, Node.js, and NestJS, combining frontend architecture expertise with end-to-end product development.",
+    "I build scalable, end-to-end web platforms with React, Next.js, TypeScript, Node.js, and NestJS—turning complex product ideas into fast, reliable software.",
   location: profile.contact.location,
   experienceYears: getExperienceYearsLabel(),
   primaryCta: { label: "View My Work", href: "#work" },
