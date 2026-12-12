@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Hi &#128075;, I'm Ankit Singh</h1>
-  <h3>Frontend-Focused Full-Stack Software Engineer building scalable web platforms</h3>
+  <h3>Full-Stack Software Engineer building scalable web platforms</h3>
   <p>
     React | Next.js | TypeScript | Performance | Accessibility | Frontend Architecture
   </p>
